@@ -1,0 +1,69 @@
+ @import "tailwindcss";
+
+@theme {
+  /* Cream */
+  --color-cream-50: #FEFCF8;
+  --color-cream-100: #FDF8F0;
+  --color-cream-200: #F9EFE0;
+  --color-cream-300: #F5E6D3;
+
+  /* Chocolate Brown */
+  --color-choco-500: #8B5E3C;
+  --color-choco-600: #6B4630;
+  --color-choco-700: #4E3221;
+  --color-choco-800: #3D2619;
+  --color-choco-900: #2B1A12;
+
+  /* Pastel Pink */
+  --color-pink-100: #FDF0F3;
+  --color-pink-200: #FBE0E7;
+  --color-pink-300: #F8C8D4;
+  --color-pink-400: #F2A6B8;
+  --color-pink-500: #E8829A;
+
+  /* Beige */
+  --color-beige-100: #F7F1E8;
+  --color-beige-200: #EFE4D2;
+  --color-beige-300: #E5D5BE;
+
+  /* Gold */
+  --color-gold-400: #D4AF7A;
+  --color-gold-500: #C49A5F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-choco-900);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent; /* Mobile touch highlight remove kiya */
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display), Georgia, serif;
+  }
+}
+
+@layer components {
+  .container-page {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container-page { padding-inline: 2rem; }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pink-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
