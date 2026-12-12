@@ -1,4 +1,4 @@
-import { Weight } from "@/types";
+ import { Weight } from "@/app/types";
 
 export function calculatePrice(basePrice: number, weight: Weight): number {
   switch (weight) {
