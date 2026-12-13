@@ -112,7 +112,7 @@ export default function GalleryPage() {
           We love bringing your ideas to life! Share your inspiration with us and our chefs will create a custom cake just for you.
         </p>
         <Link 
-          href="/custom" 
+          href="/custom-cake" 
           className="inline-block bg-pink-500 text-white font-semibold px-8 py-3 rounded-full hover:bg-pink-600 transition-colors shadow-md"
         >
           Request a Custom Cake

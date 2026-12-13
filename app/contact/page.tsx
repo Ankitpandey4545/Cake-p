@@ -1,4 +1,4 @@
- // app/contact/page.tsx
+// app/contact/page.tsx
 "use client";
 
 import { useState } from "react";
@@ -71,7 +71,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">Email Address</h3>
-                  <p className="text-gray-600 mt-1">hello@cakepalace.com</p>
+                  <p className="text-gray-600 mt-1">palacecake8@gmail.com</p>
                 </div>
               </div>
             </div>

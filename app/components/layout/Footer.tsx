@@ -1,4 +1,4 @@
- // app/components/layout/Footer.tsx
+// app/components/layout/Footer.tsx
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react"; // Sirf ye icons bache hain lucide me
@@ -29,7 +29,7 @@ export function Footer() {
             
             {/* Social Icons (Custom SVG) */}
             <div className="flex gap-4 pt-2">
-              <a href="#" className="bg-white/10 p-2 rounded-full hover:bg-pink-500 transition-colors" aria-label="Instagram">
+              <a href="https://www.instagram.com/cakepalace098/" target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-pink-500 transition-colors" aria-label="Instagram">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -55,7 +55,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-gray-300">
               <li><Link href="/" className="hover:text-pink-300 transition-colors">Home</Link></li>
               <li><Link href="/shop" className="hover:text-pink-300 transition-colors">Shop Cakes</Link></li>
-              <li><Link href="/custom" className="hover:text-pink-300 transition-colors">Custom Cakes</Link></li>
+              <li><Link href="/custom-cake" className="hover:text-pink-300 transition-colors">Custom Cakes</Link></li>
               <li><Link href="/gallery" className="hover:text-pink-300 transition-colors">Cake Gallery</Link></li>
               <li><Link href="/contact" className="hover:text-pink-300 transition-colors">Contact Us</Link></li>
             </ul>
@@ -87,7 +87,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-pink-400 shrink-0" />
-                <span>hello@cakepalace.com</span>
+                <span>palacecake8@gmail.com</span>
               </li>
             </ul>
           </div>

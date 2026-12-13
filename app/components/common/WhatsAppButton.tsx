@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export function WhatsAppButton() {
   const phoneNumber = "918588895544"; // India ka code 91 lagaya hai
-  const message = "Hi Cake Palace! I have a question about your cakes.";
+  const message = `Hello Cake Palace! 👋\n\nI would like to place / inquire about an order.\n\n🧾 Order ID: ____\n👤 Name: ____\n📞 Phone: ____\n📍 Delivery Address / Location: ____\n🍰 Cake / Product: ____\n⚖️ Weight / Size: ____\n🎨 Flavor / Cake Type: ____\n🔢 Quantity: ____\n📅 Delivery Date: ____\n🕒 Delivery Time: ____\n✍️ Message on Cake: ____\n📝 Special Request: ____`;
   
   const handleClick = () => {
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

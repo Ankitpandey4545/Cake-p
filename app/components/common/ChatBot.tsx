@@ -64,7 +64,7 @@ export function ChatBot() {
       return "Our most popular cake is the 'Classic Chocolate Truffle'. It's rich, moist, and a customer favorite! You can find it in the Shop section.";
     }
     if (lowerText.includes("contact") || lowerText.includes("phone") || lowerText.includes("call")) {
-      return "You can reach us at +91 85888 95544 or email hello@cakepalace.com. Or just use the green WhatsApp button at the bottom!";
+      return "You can reach us at +91 85888 95544 or email palacecake8@gmail.com. Or just use the green WhatsApp button at the bottom!";
     }
     if (lowerText.includes("hi") || lowerText.includes("hello")) {
       return "Hello! 😊 Craving something sweet? Let me know if you need help choosing a cake or have any questions.";

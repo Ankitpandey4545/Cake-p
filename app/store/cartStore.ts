@@ -47,6 +47,7 @@ export const useCartStore = create<CartStore>()(
               {
                 key,
                 productId: product.id,
+                slug: product.slug,
                 name: product.name,
                 image: product.images[0],
                 price,

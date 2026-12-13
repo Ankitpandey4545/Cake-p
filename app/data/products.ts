@@ -1,4 +1,4 @@
- import { Product } from "@/app/types";
+import { Product } from "@/app/types";
 
 export const products: Product[] = [
   {
@@ -96,7 +96,7 @@ export const products: Product[] = [
     shortDescription: "Creamy butterscotch with praline crunch.",
     description: "Golden sponge soaked in butterscotch syrup, layered with silky butterscotch cream and crunchy caramelized praline bits.",
     basePrice: 900,
-    images: ["https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=800&q=80", "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&q=80"],
+    images: ["/butterscotch-crunch.jpg", "/butterscotch-crunch.jpg"],
     category: "birthday", flavours: ["butterscotch"], weights: ["500g", "1kg", "1.5kg"],
     cakeTypes: ["eggless", "regular"], rating: 4.5, reviewCount: 67, isBestseller: false, isNew: false,
     tags: ["butterscotch", "crunch", "classic"]
@@ -173,7 +173,7 @@ export const products: Product[] = [
     shortDescription: "Elegant pistachio sponge with rose cream.",
     description: "A sophisticated blend of ground pistachios and delicate rose water, layered with light rose-scented cream. A truly unique flavor experience.",
     basePrice: 1450,
-    images: ["https://images.unsplash.com/photo-1522339761512-463ef4b929cd?w=800&q=80", "https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=800&q=80"],
+    images: ["/pistachio-rose-cake.jpg", "/pistachio-rose-cake.jpg"],
     category: "anniversary", flavours: ["pistachio", "vanilla"], weights: ["500g", "1kg", "1.5kg"],
     cakeTypes: ["eggless", "regular"], rating: 4.7, reviewCount: 34, isBestseller: false, isNew: true,
     tags: ["pistachio", "rose", "premium"]
@@ -228,7 +228,7 @@ export const products: Product[] = [
     shortDescription: "Earthy matcha paired with sweet white chocolate.",
     description: "For the adventurous palate. Premium Japanese matcha sponge layered with sweet white chocolate ganache.",
     basePrice: 1400,
-    images: ["https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=800&q=80", "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=800&q=80"],
+    images: ["/matcha-white-chocolate.jpg", "/matcha-white-chocolate.jpg"],
     category: "designer", flavours: ["pistachio", "vanilla"], weights: ["500g", "1kg"],
     cakeTypes: ["eggless", "regular"], rating: 4.6, reviewCount: 28, isBestseller: false, isNew: true,
     tags: ["matcha", "designer", "unique"]

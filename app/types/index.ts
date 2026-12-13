@@ -47,6 +47,7 @@ export interface Product {
 export interface CartItem {
   key: string;
   productId: string;
+  slug?: string;
   name: string;
   image: string;
   price: number;
