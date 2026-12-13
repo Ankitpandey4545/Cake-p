@@ -1,224 +1,194 @@
+ // app/custom/page.tsx
 "use client";
 
 import { useState } from "react";
-import { Container } from "@/app/components/common/Container";
-import { Button } from "@/app/components/common/Button";
-import { SectionHeading } from "@/app/components/common/SectionHeading";
-import { MessageCircle, Check } from "lucide-react";
-import { toast } from "sonner";
-import { formatPrice } from "@/app/lib/pricing";
 import Image from "next/image";
+import { Palette, Cake, Calendar, MessageCircle } from "lucide-react";
 
-// --- Data for Customizer ---
-const bases = [
-  { id: "chocolate", name: "Belgian Chocolate", price: 0 },
-  { id: "vanilla", name: "Madagascar Vanilla", price: 0 },
-  { id: "red-velvet", name: "Red Velvet", price: 50 },
-];
+export default function CustomCakesPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    occasion: "",
+    flavor: "",
+    message: "",
+  });
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
-const sizes = [
-  { id: "500g", name: "500g (Serves 2-4)", multiplier: 1 },
-  { id: "1kg", name: "1kg (Serves 6-8)", multiplier: 1.8 },
-  { id: "1.5kg", name: "1.5kg (Serves 10-12)", multiplier: 2.5 },
-  { id: "2kg", name: "2kg (Serves 15+)", multiplier: 3.2 },
-];
-
-const toppings = [
-  { id: "sprinkles", name: "Rainbow Sprinkles", price: 50 },
-  { id: "gold-leaf", name: "Edible Gold Leaf", price: 250 },
-  { id: "fresh-fruits", name: "Fresh Seasonal Fruits", price: 150 },
-  { id: "chocolate-drip", name: "Chocolate Drip", price: 100 },
-  { id: "floral", name: "Sugar Flowers", price: 200 },
-  { id: "candles", name: "Premium Candles", price: 40 },
-];
-
-const basePrice = 700; // Base price for 500g simple cake
-
-export default function CustomCakePage() {
-  const [selectedBase, setSelectedBase] = useState(bases[0]);
-  const [selectedSize, setSelectedSize] = useState(sizes[1]);
-  const [selectedToppings, setSelectedToppings] = useState<string[]>([]);
-  const [message, setMessage] = useState("");
-
-  // Toggle Topping
-  const handleToppingToggle = (id: string) => {
-    setSelectedToppings((prev) =>
-      prev.includes(id) ? prev.filter((t) => t !== id) : [...prev, id]
-    );
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Yahan aap apna backend ya WhatsApp API connect kar sakte hain
+    setIsSubmitted(true);
+    setTimeout(() => setIsSubmitted(false), 5000);
+    setFormData({ name: "", phone: "", occasion: "", flavor: "", message: "" });
   };
 
-  // Calculate Total Price
-  const calculateTotal = () => {
-    let total = basePrice * selectedSize.multiplier + selectedBase.price;
-    selectedToppings.forEach((toppingId) => {
-      const topping = toppings.find((t) => t.id === toppingId);
-      if (topping) total += topping.price;
-    });
-    return Math.round(total);
-  };
-
-  const currentTotal = calculateTotal();
-
-  const handleOrderWhatsApp = () => {
-    let text = `*Custom Cake Order Request* 🎂\n\n`;
-    text += `*Base:* ${selectedBase.name}\n`;
-    text += `*Size:* ${selectedSize.name}\n`;
-    text += `*Toppings:* ${selectedToppings.length > 0 ? selectedToppings.map(id => toppings.find(t => t.id === id)?.name).join(", ") : "None"}\n`;
-    if (message) text += `*Message on Cake:* ${message}\n`;
-    text += `\n*Estimated Total:* ${formatPrice(currentTotal)}\n\nPlease confirm this order.`;
-
-    window.open(`https://wa.me/918588895544?text=${encodeURIComponent(text)}`, "_blank");
-    toast.success("Opening WhatsApp to place your custom order!");
+  const handleWhatsAppClick = () => {
+    // WhatsApp direct chat link
+    const text = `Hi Cake Palace! I want to order a custom cake.%0A%0AName: ${formData.name || '___'}%0AOccasion: ${formData.occasion || '___'}%0AFlavor: ${formData.flavor || '___'}%0AMessage: ${formData.message || '___'}`;
+    window.open(`https://wa.me/918588895544?text=${text}`, "_blank");
   };
 
   return (
-    <div className="bg-cream-100 py-16 md:py-24">
-      <Container>
-        <SectionHeading
-          title="Build Your Dream Cake"
-          subtitle="Customize every little detail. Watch the price update live as you add your favorite toppings."
-        />
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
-          
-          {/* Left: Customizer Options */}
-          <div className="lg:col-span-2 space-y-10 bg-cream-50 p-6 md:p-10 rounded-[2rem] border border-beige-100 shadow-soft">
-            
-            {/* Step 1: Base */}
-            <div>
-              <h3 className="font-display text-2xl text-choco-900 mb-4">1. Choose Your Base</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {bases.map((base) => (
-                  <button
-                    key={base.id}
-                    onClick={() => setSelectedBase(base)}
-                    className={`p-4 rounded-xl border-2 text-left transition-all ${
-                      selectedBase.id === base.id
-                        ? "border-pink-500 bg-pink-50"
-                        : "border-beige-200 hover:border-pink-300"
-                    }`}
-                  >
-                    <span className="block font-semibold text-choco-900">{base.name}</span>
-                    {base.price > 0 && <span className="text-sm text-choco-500">+{formatPrice(base.price)}</span>}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 2: Size */}
-            <div>
-              <h3 className="font-display text-2xl text-choco-900 mb-4">2. Select Size</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {sizes.map((size) => (
-                  <button
-                    key={size.id}
-                    onClick={() => setSelectedSize(size)}
-                    className={`p-4 rounded-xl border-2 text-left transition-all ${
-                      selectedSize.id === size.id
-                        ? "border-pink-500 bg-pink-50"
-                        : "border-beige-200 hover:border-pink-300"
-                    }`}
-                  >
-                    <span className="block font-semibold text-choco-900">{size.name}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 3: Toppings */}
-            <div>
-              <h3 className="font-display text-2xl text-choco-900 mb-4">3. Add Toppings & Extras</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {toppings.map((topping) => (
-                  <button
-                    key={topping.id}
-                    onClick={() => handleToppingToggle(topping.id)}
-                    className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
-                      selectedToppings.includes(topping.id)
-                        ? "border-pink-500 bg-pink-50"
-                        : "border-beige-200 hover:border-pink-300"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-5 h-5 rounded border flex items-center justify-center ${
-                        selectedToppings.includes(topping.id) ? "bg-pink-500 border-pink-500" : "border-beige-300"
-                      }`}>
-                        {selectedToppings.includes(topping.id) && <Check className="w-3 h-3 text-white" />}
-                      </div>
-                      <span className="font-medium text-choco-900 text-sm">{topping.name}</span>
-                    </div>
-                    <span className="text-sm text-choco-500">+{formatPrice(topping.price)}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 4: Message */}
-            <div>
-              <h3 className="font-display text-2xl text-choco-900 mb-4">4. Message on Cake (Optional)</h3>
-              <input
-                type="text"
-                placeholder="e.g. Happy Birthday Sarah!"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                maxLength={25}
-                className="w-full p-4 rounded-xl border border-beige-200 focus:outline-none focus:border-pink-500 bg-cream-50 text-choco-900"
-              />
-            </div>
-
-          </div>
-
-          {/* Right: Live Summary */}
-          <div className="lg:col-span-1">
-            <div className="bg-choco-900 text-cream-50 p-8 rounded-[2rem] shadow-xl sticky top-24">
-              <h3 className="font-display text-2xl mb-6 border-b border-white/10 pb-4">Your Custom Cake</h3>
-              
-              <div className="space-y-4 text-sm mb-8">
-                <div className="flex justify-between">
-                  <span className="text-cream-200">Base</span>
-                  <span className="font-medium text-right">{selectedBase.name}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-cream-200">Size</span>
-                  <span className="font-medium text-right">{selectedSize.name.split(" ")[0]}</span>
-                </div>
-                {selectedToppings.length > 0 && (
-                  <div>
-                    <span className="text-cream-200 block mb-1">Toppings</span>
-                    <ul className="text-right text-xs text-pink-300">
-                      {selectedToppings.map(id => (
-                        <li key={id}>+ {toppings.find(t => t.id === id)?.name}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {message && (
-                  <div className="flex justify-between">
-                    <span className="text-cream-200">Message</span>
-                    <span className="font-medium text-right italic text-xs max-w-[150px] truncate">"{message}"</span>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex justify-between items-end border-t border-white/10 pt-4 mb-8">
-                <span className="text-cream-200">Total Estimate</span>
-                <span className="font-display text-3xl font-bold text-pink-300">{formatPrice(currentTotal)}</span>
-              </div>
-
-              <Button 
-                onClick={handleOrderWhatsApp} 
-                className="w-full bg-[#25D366] hover:bg-[#1EBE5A] text-white gap-2 h-14"
-              >
-                <MessageCircle className="w-5 h-5" /> Order on WhatsApp
-              </Button>
-              <p className="text-center text-xs text-cream-200 mt-4 opacity-70">
-                *Final price may vary based on design complexity.
-              </p>
-            </div>
-          </div>
-
+    <div className="min-h-screen bg-[#fdfaf5] font-sans pb-20">
+      
+      {/* 1. Hero Section */}
+      <section className="relative bg-[#5e4a42] text-white py-20 px-4 text-center overflow-hidden">
+        <div className="max-w-4xl mx-auto relative z-10">
+          <span className="text-pink-300 font-semibold tracking-wider uppercase text-sm mb-4 block flex items-center justify-center gap-2">
+            <Palette size={18} /> Design Your Dream
+          </span>
+          <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">
+            Custom Cakes for Every Occasion
+          </h1>
+          <p className="text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
+            From 3D sculpted designs to minimal floral elegance, we bring your imagination to life. 
+            Tell us your idea, and our chefs will bake it to perfection.
+          </p>
         </div>
-      </Container>
+      </section>
+
+      {/* 2. How it Works */}
+      <section className="max-w-7xl mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div className="w-16 h-16 mx-auto bg-pink-50 text-pink-500 rounded-full flex items-center justify-center mb-4">
+              <MessageCircle size={30} />
+            </div>
+            <h3 className="text-xl font-serif font-bold text-gray-900 mb-2">1. Share Your Idea</h3>
+            <p className="text-gray-600 text-sm">Fill the form or WhatsApp us with your theme, inspiration pictures, and requirements.</p>
+          </div>
+          <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div className="w-16 h-16 mx-auto bg-pink-50 text-pink-500 rounded-full flex items-center justify-center mb-4">
+              <Cake size={30} />
+            </div>
+            <h3 className="text-xl font-serif font-bold text-gray-900 mb-2">2. We Bake It Fresh</h3>
+            <p className="text-gray-600 text-sm">Our expert bakers craft your custom cake using premium ingredients and exact designs.</p>
+          </div>
+          <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div className="w-16 h-16 mx-auto bg-pink-50 text-pink-500 rounded-full flex items-center justify-center mb-4">
+              <Calendar size={30} />
+            </div>
+            <h3 className="text-xl font-serif font-bold text-gray-900 mb-2">3. Delivered On Time</h3>
+            <p className="text-gray-600 text-sm">We deliver your dream cake safely to your doorstep right on schedule.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Form Section */}
+      <section className="max-w-7xl mx-auto px-4 py-8">
+        <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+          
+          {/* Left Image (Inspiration) */}
+          <div className="relative min-h-[400px] hidden lg:block">
+            <Image 
+              src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1000&auto=format&fit=crop" 
+              alt="Custom Cake Inspiration" 
+              fill 
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+              <p className="text-white font-serif text-2xl">Let's create something beautiful together.</p>
+            </div>
+          </div>
+
+          {/* Right Form */}
+          <div className="p-8 md:p-12">
+            <h2 className="text-3xl font-serif font-bold text-gray-900 mb-2">Request a Custom Quote</h2>
+            <p className="text-gray-500 mb-8 text-sm">Fill this form, and we will get back to you with pricing and availability within 24 hours.</p>
+
+            {isSubmitted && (
+              <div className="mb-6 p-4 bg-green-50 text-green-700 rounded-lg border border-green-200 text-sm">
+                Thank you! Your custom cake request has been submitted. We will contact you soon.
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                  <input
+                    type="text" required
+                    value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-pink-400 outline-none"
+                    placeholder="John Doe"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                  <input
+                    type="tel" required
+                    value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-pink-400 outline-none"
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Occasion</label>
+                  <select
+                    required
+                    value={formData.occasion} onChange={(e) => setFormData({ ...formData, occasion: e.target.value })}
+                    className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-pink-400 outline-none bg-white"
+                  >
+                    <option value="">Select Occasion</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Baby Shower">Baby Shower</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Flavor Preference</label>
+                  <select
+                    required
+                    value={formData.flavor} onChange={(e) => setFormData({ ...formData, flavor: e.target.value })}
+                    className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-pink-400 outline-none bg-white"
+                  >
+                    <option value="">Select Flavor</option>
+                    <option value="Chocolate">Belgian Chocolate</option>
+                    <option value="Vanilla">Classic Vanilla</option>
+                    <option value="Red Velvet">Red Velvet</option>
+                    <option value="Fruit">Fresh Fruit</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Design Details / Message</label>
+                <textarea
+                  required rows={4}
+                  value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-pink-400 outline-none resize-none"
+                  placeholder="E.g., I want a 2-tier cake with pink roses and a 'Happy Birthday' topper..."
+                ></textarea>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                <button
+                  type="submit"
+                  className="flex-1 bg-gray-900 text-white font-semibold py-3.5 rounded-lg hover:bg-gray-800 transition-colors"
+                >
+                  Submit Request
+                </button>
+                <button
+                  type="button"
+                  onClick={handleWhatsAppClick}
+                  className="flex-1 bg-[#25D366] text-white font-semibold py-3.5 rounded-lg hover:bg-[#1ebe57] transition-colors flex items-center justify-center gap-2"
+                >
+                  <MessageCircle size={20} />
+                  Send on WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }
