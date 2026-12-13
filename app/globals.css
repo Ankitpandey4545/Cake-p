@@ -1,4 +1,4 @@
- @import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   /* Cream */
@@ -37,6 +37,9 @@
   }
 
   body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
     background-color: var(--color-cream-100);
     color: var(--color-choco-900);
     -webkit-font-smoothing: antialiased;
@@ -45,6 +48,10 @@
 
   h1, h2, h3 {
     font-family: var(--font-display), Georgia, serif;
+  }
+
+  img, svg, video, canvas {
+    max-width: 100%;
   }
 }
 

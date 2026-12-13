@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
@@ -11,7 +11,7 @@ export function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative w-full h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section className="relative flex min-h-130 h-[72svh] sm:min-h-140 sm:h-[78svh] md:min-h-150 md:h-[85vh] w-full items-center justify-center overflow-hidden">
       
       {/* Background Image with Dark Overlay */}
       <div className="absolute inset-0 w-full h-full">
@@ -24,7 +24,7 @@ export function Hero() {
         />
         
         {/* Gradient Overlay taaki white text ekdum saaf padha ja sake */}
-        <div className="absolute inset-0 bg-choco-900/60 md:bg-choco-900/40 md:bg-gradient-to-r md:from-choco-900/90 md:via-choco-900/50 md:to-transparent" />
+        <div className="absolute inset-0 bg-choco-900/60 md:bg-choco-900/40 md:bg-linear-to-r md:from-choco-900/90 md:via-choco-900/50 md:to-transparent" />
       </div>
 
       <Container className="relative z-10 w-full">
@@ -44,7 +44,7 @@ export function Hero() {
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-5xl sm:text-6xl md:text-7xl text-cream-50 leading-[1.1] mb-6 drop-shadow-lg"
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-cream-50 leading-[1.08] mb-5 sm:mb-6 drop-shadow-lg"
           >
             Life is Better with a Little <span className="text-pink-300 italic">Cake.</span>
           </motion.h1>

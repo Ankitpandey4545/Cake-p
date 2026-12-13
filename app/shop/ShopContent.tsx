@@ -124,7 +124,7 @@ export default function ShopContent() {
                 }}>Clear Filters</Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -182,8 +182,8 @@ function FilterContent({
   selectedCategory, setSelectedCategory, 
   selectedWeight, setSelectedWeight 
 }: { 
-  selectedCategory: string, setSelectedCategory: (val: any) => void,
-  selectedWeight: string, setSelectedWeight: (val: any) => void
+  selectedCategory: string, setSelectedCategory: (val: Category | "all") => void,
+  selectedWeight: string, setSelectedWeight: (val: Weight | "all") => void
 }) {
   return (
     <div className="space-y-8">
@@ -214,7 +214,7 @@ function FilterContent({
           </label>
           {["500g", "1kg", "1.5kg", "2kg"].map((w) => (
             <label key={w} className="flex items-center gap-3 cursor-pointer">
-              <input type="radio" name="weight" checked={selectedWeight === w} onChange={() => setSelectedWeight(w)} className="w-4 h-4 accent-pink-500" />
+              <input type="radio" name="weight" checked={selectedWeight === w} onChange={() => setSelectedWeight(w as Weight)} className="w-4 h-4 accent-pink-500" />
               <span className="text-choco-700 text-sm">{w}</span>
             </label>
           ))}
